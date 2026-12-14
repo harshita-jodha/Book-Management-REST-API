@@ -20,22 +20,29 @@ The project also includes **BookShelf**, a responsive web dashboard (plain HTML,
 
 ![Dashboard with books](screenshots/dashboard-books.png)
 
+| Add book (POST) | Book list (GET) | Search |
+|---|---|---|
+| ![Add book form](screenshots/dashboard-add-book.png) | ![Book list](screenshots/dashboard-book-list.png) | ![Search](screenshots/dashboard-search.png) |
+
 | Empty state | Validation message | Edit book (PUT) |
 |---|---|---|
 | ![Empty state](screenshots/dashboard-empty-state.png) | ![Validation](screenshots/dashboard-validation-error.png) | ![Edit dialog](screenshots/dashboard-edit-dialog.png) |
 
 | Delete confirmation (DELETE) | Mobile view |
 |---|---|
-| ![Delete dialog](screenshots/dashboard-delete-dialog.png) | ![Mobile](screenshots/dashboard-mobile.png) |
+| ![Delete dialog](screenshots/dashboard-delete-dialog.png) | <img src="screenshots/dashboard-mobile.png" alt="Mobile view" width="220"> |
 
+### API Testing Screenshots
 
-## Postman Testing Screenshots
+Real requests and responses captured from the running API (`http://localhost:3000`).
+
 | GET /books | POST /books |
 |---|---|
-| ![GET](screenshots/get-books.png) | ![POST](screenshots/post-book.png) |
-| PUT /books/:id | DELETE /books/:id |
-| ![PUT](screenshots/put-book.png) | ![DELETE](screenshots/delete-book.png) |
+| ![GET /books](screenshots/get-books.png) | ![POST /books](screenshots/post-book.png) |
 
+| PUT /books/:id | DELETE /books/:id |
+|---|---|
+| ![PUT /books/:id](screenshots/put-book.png) | ![DELETE /books/:id](screenshots/delete-book.png) |
 
 ## 🎯 Objective
 
@@ -83,7 +90,7 @@ Book-Management-REST-API/
 ├── POSTMAN-TESTING.md                          # Step-by-step Postman guide
 ├── Book-Management-API.postman_collection.json # Importable Postman collection
 ├── LICENSE
-└── screenshots/                                # Dashboard (and Postman) screenshots
+└── screenshots/                                # Dashboard and API test screenshots
 ```
 
 ## ⚙️ Installation

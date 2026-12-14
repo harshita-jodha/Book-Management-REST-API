@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookShelf - a dashboard for the Book Management REST API built with Node.js and Express.">
+    <title>BookShelf | Book Management REST API</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c4ce3'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EB%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon" aria-hidden="true">B</span>
+                <h1>BookShelf</h1>
+            </div>
+            <p class="tagline">Book Management REST API &middot; Node.js + Express</p>
+        </header>
+
+        <main class="main-content">
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-label">API DASHBOARD</p>
+                    <h2>My Book Collection</h2>
+                    <p class="welcome-text">Every action below calls the REST API running on this server.</p>
+                </div>
+                <div class="date-box" id="currentDate"></div>
+            </section>
+
+            <section class="stats-container" aria-label="Collection statistics">
+                <div class="stat-card">
+                    <span class="stat-icon purple" aria-hidden="true">📚</span>
+                    <div><h3 id="totalBooks">0</h3><p>Total Books</p></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon orange" aria-hidden="true">✍️</span>
+                    <div><h3 id="totalAuthors">0</h3><p>Unique Authors</p></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon green" aria-hidden="true">🟢</span>
+                    <div><h3 id="apiStatus">Checking</h3><p>API Status</p></div>
+                </div>
+            </section>
+
+            <div class="layout">
+                <section class="card" aria-labelledby="addHeading">
+                    <div class="section-heading">
+                        <h2 id="addHeading">Add a Book</h2>
+                        <p><span class="method post">POST</span> /books</p>
+                    </div>
+
+                    <form id="bookForm" class="book-form" novalidate>
+                        <label for="titleInput">Title</label>
+                        <input type="text" id="titleInput" placeholder="e.g. Clean Code" maxlength="120" autocomplete="off">
+                        <p class="field-error" id="titleError" role="alert" hidden></p>
+
+                        <label for="authorInput">Author</label>
+                        <input type="text" id="authorInput" placeholder="e.g. Robert C. Martin" maxlength="80" autocomplete="off">
+                        <p class="field-error" id="authorError" role="alert" hidden></p>
+
+                        <button type="submit" class="btn primary" id="addButton"><span aria-hidden="true">+</span> Add Book</button>
+                    </form>
+
+                    <div class="api-box">
+                        <h3>API Endpoints</h3>
+                        <ul>
+                            <li><span class="method get">GET</span> <code>/books</code></li>
+                            <li><span class="method post">POST</span> <code>/books</code></li>
+                            <li><span class="method put">PUT</span> <code>/books/:id</code></li>
+                            <li><span class="method delete">DELETE</span> <code>/books/:id</code></li>
+                        </ul>
+                        <a class="raw-link" href="/books" target="_blank" rel="noopener">View raw JSON from GET /books &rarr;</a>
+                    </div>
+                </section>
+
+                <section class="card" aria-labelledby="listHeading">
+                    <div class="section-heading list-heading">
+                        <div>
+                            <h2 id="listHeading">Books</h2>
+                            <p><span class="method get">GET</span> /books</p>
+                        </div>
+                        <label class="visually-hidden" for="searchInput">Search books</label>
+                        <input type="search" id="searchInput" class="search" placeholder="Search title or author" autocomplete="off">
+                    </div>
+
+                    <ul id="bookList" class="book-list" aria-live="polite"></ul>
+
+                    <div id="emptyState" class="empty-state" hidden>
+                        <div class="empty-icon" aria-hidden="true">📖</div>
+                        <h3 id="emptyTitle">No books yet</h3>
+                        <p id="emptyText">Add your first book using the form, or load a few samples.</p>
+                        <button type="button" class="btn secondary" id="sampleButton">Load sample books</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            Elevate Labs &middot; Web Development Internship &middot; Task 3 &mdash; REST API with Node.js &amp; Express
+        </footer>
+    </div>
+
+    <!-- Edit dialog (PUT /books/:id) -->
+    <dialog id="editDialog" aria-labelledby="editHeading">
+        <form id="editForm" class="book-form" novalidate>
+            <h2 id="editHeading">Edit Book</h2>
+            <p class="dialog-sub"><span class="method put">PUT</span> <span id="editEndpoint"></span></p>
+
+            <label for="editTitle">Title</label>
+            <input type="text" id="editTitle" maxlength="120" autocomplete="off">
+            <p class="field-error" id="editTitleError" role="alert" hidden></p>
+
+            <label for="editAuthor">Author</label>
+            <input type="text" id="editAuthor" maxlength="80" autocomplete="off">
+            <p class="field-error" id="editAuthorError" role="alert" hidden></p>
+
+            <div class="dialog-actions">
+                <button type="button" class="btn ghost" id="editCancel">Cancel</button>
+                <button type="submit" class="btn primary">Save Changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Delete confirmation dialog (DELETE /books/:id) -->
+    <dialog id="deleteDialog" aria-labelledby="deleteHeading">
+        <div class="book-form">
+            <h2 id="deleteHeading">Delete this book?</h2>
+            <p class="dialog-sub"><span class="method delete">DELETE</span> <span id="deleteEndpoint"></span></p>
+            <p id="deleteMessage" class="delete-message"></p>
+            <div class="dialog-actions">
+                <button type="button" class="btn ghost" id="deleteCancel">Cancel</button>
+                <button type="button" class="btn danger" id="deleteConfirm">Delete</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

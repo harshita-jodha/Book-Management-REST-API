@@ -1,0 +1,22 @@
+{
+  "name": "book-management-rest-api",
+  "version": "1.0.0",
+  "description": "A REST API to manage a list of books (CRUD) with Node.js and Express, plus a web dashboard. Data is stored in memory.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "rest-api",
+    "express",
+    "nodejs",
+    "crud",
+    "books"
+  ],
+  "author": "Harshita Rathore",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
